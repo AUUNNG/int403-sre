@@ -1,0 +1,47 @@
+# INT531 SLO Chaos Lab -- Alertmanager
+# ตรวจไฟล์ก่อนใช้:  amtool check-config monitoring/alertmanager.yml
+
+global:
+  resolve_timeout: 2m
+
+route:
+  receiver: "ช่องทางเริ่มต้น"
+  group_by: ["alertname", "service", "slo"]
+  group_wait: 30s          # รอรวม Alert ที่มาพร้อมกันก่อนส่งกลุ่มแรก
+  group_interval: 2m       # รอเท่าไรก่อนส่งของใหม่ในกลุ่มเดิม
+  repeat_interval: 1h      # เตือนซ้ำทุกกี่นาน ถ้ายังไม่หาย
+  routes:
+    - matchers: ['severity="page"']
+      receiver: "ปลุกคน"
+      group_wait: 10s
+      repeat_interval: 15m
+    - matchers: ['severity="ticket"']
+      receiver: "เปิดงานไว้"
+
+# เมื่อระบบล่มทั้งก้อน Alert ย่อยจะยิงพร้อมกันหลายสิบรายการ
+# กฎนี้กลบ Alert ย่อยเมื่อมี Alert ใหญ่ที่อธิบายสาเหตุเดียวกันดังอยู่แล้ว
+inhibit_rules:
+  - source_matchers: ['alertname="ErrorBudgetBurnFast"']
+    target_matchers: ['alertname="LatencySLOBreach"']
+    equal: ["service"]
+  - source_matchers: ['alertname="TargetDown"']
+    target_matchers: ['severity="ticket"']
+    equal: ["instance"]
+
+receivers:
+  # ในแล็บใช้ปลายทางแบบไฟล์หรือ webhook ภายในก่อน
+  # ถ้ากลุ่มต่อ LINE Notify, Slack หรืออีเมลได้ ให้เปลี่ยนตรงนี้
+  - name: "ช่องทางเริ่มต้น"
+    webhook_configs:
+      - url: "http://localhost:9199/alert"
+        send_resolved: true
+
+  - name: "ปลุกคน"
+    webhook_configs:
+      - url: "http://localhost:9199/page"
+        send_resolved: true
+
+  - name: "เปิดงานไว้"
+    webhook_configs:
+      - url: "http://localhost:9199/ticket"
+        send_resolved: true

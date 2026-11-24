@@ -1,0 +1,4 @@
+[2026-11-24 19:10:00] page     firing    ErrorBudgetBurnFast    service=demo       เผา Error Budget เร็วผิดปกติ (demo)  runbook=docs/runbook.md#burn-fast
+[2026-11-24 19:18:00] page     resolved  ErrorBudgetBurnFast    service=demo       เผา Error Budget เร็วผิดปกติ (demo)  runbook=docs/runbook.md#burn-fast
+[2026-11-24 19:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
+[2026-11-24 19:20:31] ticket   firing    TargetDown             service=demo       ดึงเมตริกจาก localhost:18080 ไม่ได้

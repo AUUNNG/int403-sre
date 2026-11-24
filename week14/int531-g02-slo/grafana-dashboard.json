@@ -1,0 +1,249 @@
+{
+  "title": "INT531 SLO Chaos Lab",
+  "uid": "int531-slo-chaos",
+  "tags": ["int531", "slo", "chaos"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "DS",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {},
+        "hide": 0
+      },
+      {
+        "name": "slo",
+        "type": "custom",
+        "label": "SLO",
+        "query": "0.99,0.995,0.999,0.9995",
+        "current": { "text": "0.999", "value": "0.999" },
+        "options": [
+          { "text": "0.99", "value": "0.99", "selected": false },
+          { "text": "0.995", "value": "0.995", "selected": false },
+          { "text": "0.999", "value": "0.999", "selected": true },
+          { "text": "0.9995", "value": "0.9995", "selected": false }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "SLI availability (5 นาที)",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 4,
+          "min": 0.9,
+          "max": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 0.99 },
+              { "color": "green", "value": 0.999 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        { "refId": "A", "expr": "sli:availability:ratio_rate5m", "legendFormat": "{{service}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "SLI latency ภายใน 1 วินาที",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 4,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 0.95 },
+              { "color": "green", "value": 0.99 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        { "refId": "A", "expr": "sli:latency:ratio_rate5m", "legendFormat": "{{service}}" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "gauge",
+      "title": "Error Budget ที่เหลือ (หน้าต่าง 6 ชั่วโมงของแล็บ)",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 0.2 },
+              { "color": "green", "value": 0.5 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_min(1 - (sli:bad:ratio_rate6h / (1 - $slo)), 0)",
+          "legendFormat": "{{service}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Burn Rate ตอนนี้",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 2 },
+              { "color": "orange", "value": 6 },
+              { "color": "red", "value": 14.4 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sli:bad:ratio_rate5m / (1 - $slo)",
+          "legendFormat": "{{service}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "SLI เทียบกับเส้น SLO",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 4,
+          "custom": { "fillOpacity": 8, "lineWidth": 2 }
+        }
+      },
+      "targets": [
+        { "refId": "A", "expr": "sli:availability:ratio_rate5m", "legendFormat": "availability 5m" },
+        { "refId": "B", "expr": "sli:latency:ratio_rate5m", "legendFormat": "latency 5m" },
+        { "refId": "C", "expr": "vector($slo)", "legendFormat": "เส้น SLO" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Burn Rate สองหน้าต่าง พร้อมเส้นเกณฑ์",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "fieldConfig": {
+        "defaults": { "unit": "none", "custom": { "lineWidth": 2, "fillOpacity": 0 } }
+      },
+      "targets": [
+        { "refId": "A", "expr": "sli:bad:ratio_rate5m / (1 - $slo)", "legendFormat": "หน้าต่างสั้น 5m" },
+        { "refId": "B", "expr": "sli:bad:ratio_rate1h / (1 - $slo)", "legendFormat": "หน้าต่างยาว 1h" },
+        { "refId": "C", "expr": "vector(14.4)", "legendFormat": "เกณฑ์ page" },
+        { "refId": "D", "expr": "vector(6)", "legendFormat": "เกณฑ์ ticket" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "สี่สัญญาณหลัก — Traffic และ Errors",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 13 },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service) (rate(http_requests_total[1m]))",
+          "legendFormat": "ทราฟฟิกทั้งหมด"
+        },
+        {
+          "refId": "B",
+          "expr": "sum by (service) (rate(http_requests_total{code=~\"5..\"}[1m]))",
+          "legendFormat": "ที่ล้มเหลว"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "สี่สัญญาณหลัก — Latency",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 13 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "refId": "A", "expr": "latency:p99:5m", "legendFormat": "p99" },
+        { "refId": "B", "expr": "latency:p50:5m", "legendFormat": "p50" }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "สี่สัญญาณหลัก — Saturation",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 20 },
+      "targets": [
+        { "refId": "A", "expr": "app_queue_depth", "legendFormat": "ความลึกคิว" },
+        { "refId": "B", "expr": "app_inflight_requests", "legendFormat": "คำขอที่กำลังทำ" },
+        {
+          "refId": "C",
+          "expr": "app_memory_leaked_bytes / 1048576",
+          "legendFormat": "หน่วยความจำที่รั่ว (MB)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "ความผิดปกติที่ถูกฉีด และเวอร์ชันที่รันอยู่",
+      "description": "แผงนี้คือสิ่งที่ตอบคำถามแรกเสมอเวลาเกิดเหตุ: มีอะไรเปลี่ยนก่อนหน้านี้",
+      "datasource": { "type": "prometheus", "uid": "${DS}" },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 20 },
+      "fieldConfig": { "defaults": { "custom": { "fillOpacity": 20, "lineWidth": 1 } } },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "app_fault_active != 0",
+          "legendFormat": "{{kind}}"
+        },
+        {
+          "refId": "B",
+          "expr": "app_build_info",
+          "legendFormat": "เวอร์ชัน {{version}}"
+        }
+      ]
+    }
+  ]
+}

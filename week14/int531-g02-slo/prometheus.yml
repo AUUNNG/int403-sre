@@ -1,0 +1,37 @@
+# INT531 SLO Chaos Lab -- Prometheus (Group 02 - Bob)
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    group: "g02"
+    course: "int531"
+
+rule_files:
+  - "rules/sli.rules.yml"
+  - "rules/slo.alerts.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "localhost:9093"
+
+scrape_configs:
+  # Plane self-hosted application probed via int531-probe (port 9105)
+  - job_name: "plane"
+    static_configs:
+      - targets: ["localhost:9105"]
+        labels:
+          service: "plane"
+
+  # Chaos Lab demo_service (port 18080 so it never collides with Plane on 8080)
+  - job_name: "demo"
+    static_configs:
+      - targets: ["localhost:18080"]
+        labels:
+          service: "demo"
+
+  # Prometheus self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

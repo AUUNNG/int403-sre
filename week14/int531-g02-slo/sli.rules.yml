@@ -1,0 +1,82 @@
+# INT531 SLO Chaos Lab -- Recording Rules
+# คำนวณ SLI ไว้ล่วงหน้า เพื่อให้แดชบอร์ดและกฎแจ้งเตือนใช้สูตรเดียวกัน
+#
+# ชื่อที่ได้
+#   sli:availability:ratio_rate<หน้าต่าง>   สัดส่วนคำขอที่ไม่ล้มเหลว
+#   sli:latency:ratio_rate<หน้าต่าง>        สัดส่วนคำขอที่เร็วกว่าเกณฑ์
+#   sli:bad:ratio_rate<หน้าต่าง>            สัดส่วนที่ล้มเหลว ใช้คำนวณ Burn Rate
+#
+# ตรวจไฟล์ก่อนใช้:  promtool check rules monitoring/rules/sli.rules.yml
+
+groups:
+  - name: int531_sli
+    interval: 15s
+    rules:
+      # ---------------- availability ----------------
+      - record: sli:availability:ratio_rate5m
+        expr: |
+          sum by (service) (rate(http_requests_total{code!~"5..",code!="0"}[5m]))
+            /
+          sum by (service) (rate(http_requests_total[5m]))
+
+      - record: sli:availability:ratio_rate30m
+        expr: |
+          sum by (service) (rate(http_requests_total{code!~"5..",code!="0"}[30m]))
+            /
+          sum by (service) (rate(http_requests_total[30m]))
+
+      - record: sli:availability:ratio_rate1h
+        expr: |
+          sum by (service) (rate(http_requests_total{code!~"5..",code!="0"}[1h]))
+            /
+          sum by (service) (rate(http_requests_total[1h]))
+
+      - record: sli:availability:ratio_rate6h
+        expr: |
+          sum by (service) (rate(http_requests_total{code!~"5..",code!="0"}[6h]))
+            /
+          sum by (service) (rate(http_requests_total[6h]))
+
+      # ---------------- สัดส่วนที่ล้มเหลว ใช้ตั้ง Burn Rate ----------------
+      - record: sli:bad:ratio_rate5m
+        expr: 1 - sli:availability:ratio_rate5m
+
+      - record: sli:bad:ratio_rate30m
+        expr: 1 - sli:availability:ratio_rate30m
+
+      - record: sli:bad:ratio_rate1h
+        expr: 1 - sli:availability:ratio_rate1h
+
+      - record: sli:bad:ratio_rate6h
+        expr: 1 - sli:availability:ratio_rate6h
+
+      # ---------------- latency เกณฑ์ 1 วินาที ----------------
+      - record: sli:latency:ratio_rate5m
+        expr: |
+          sum by (service) (rate(http_request_duration_seconds_bucket{le="1.0"}[5m]))
+            /
+          sum by (service) (rate(http_request_duration_seconds_count[5m]))
+
+      - record: sli:latency:ratio_rate1h
+        expr: |
+          sum by (service) (rate(http_request_duration_seconds_bucket{le="1.0"}[1h]))
+            /
+          sum by (service) (rate(http_request_duration_seconds_count[1h]))
+
+      # ---------------- เปอร์เซ็นไทล์ ใช้ดูตอนวินิจฉัย ไม่ใช่ตั้ง SLO ----------------
+      - record: latency:p99:5m
+        expr: |
+          histogram_quantile(0.99,
+            sum by (service, le) (rate(http_request_duration_seconds_bucket[5m])))
+
+      - record: latency:p50:5m
+        expr: |
+          histogram_quantile(0.50,
+            sum by (service, le) (rate(http_request_duration_seconds_bucket[5m])))
+
+      # ---------------- Error Budget ที่เหลือ ในหน้าต่าง 6 ชั่วโมงของแล็บ ----------------
+      # ค่า 0.001 คือ Error Budget ของ SLO 99.9%
+      # ถ้ากลุ่มตั้ง SLO อื่น ต้องแก้เลขนี้ทุกที่ที่ปรากฏ
+      - record: slo:error_budget_remaining:ratio6h
+        expr: |
+          1 - (sli:bad:ratio_rate6h / 0.001)

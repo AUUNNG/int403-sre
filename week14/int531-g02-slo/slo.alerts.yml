@@ -1,0 +1,128 @@
+# INT531 SLO Chaos Lab -- Alerting Rules
+#
+# กฎทั้งหมดในไฟล์นี้ตั้งบน Burn Rate ไม่ใช่ตั้งบน SLI ตรง ๆ
+# เหตุผล: การเตือนเมื่อ SLI ต่ำกว่า SLO จะดังทุกครั้งที่มีจุดกระเพื่อมเล็กน้อย
+# ส่วนการเตือนจาก Burn Rate จะดังเฉพาะเมื่อกำลังเผางบเร็วพอที่จะเป็นปัญหาจริง
+#
+# หน้าต่างเวลาในไฟล์นี้ถูกย่อให้สั้นกว่าของจริง เพราะเวลาเรียนมีจำกัด
+# ของจริงมักใช้ 5m/1h และ 30m/6h บนหน้าต่าง SLO 30 วัน
+#
+# เลข 0.001 คือ Error Budget ของ SLO 99.9%
+# ถ้ากลุ่มตั้ง SLO เป็น 99.5% ให้เปลี่ยนเป็น 0.005 ทุกจุด
+
+groups:
+  - name: int531_slo_burn
+    rules:
+      # เร็วมาก: งบ 30 วันจะหมดในราว 2 วัน
+      - alert: ErrorBudgetBurnFast
+        expr: |
+          (sli:bad:ratio_rate5m > (14.4 * 0.001))
+          and
+          (sli:bad:ratio_rate1h > (14.4 * 0.001))
+        for: 2m
+        labels:
+          severity: page
+          slo: availability
+        annotations:
+          summary: "เผา Error Budget เร็วผิดปกติ ({{ $labels.service }})"
+          description: >-
+            อัตราคำขอที่ล้มเหลวอยู่ที่ {{ $value | humanizePercentage }}
+            ซึ่งเกินกว่า 14.4 เท่าของงบที่ตั้งไว้ หากยังเป็นแบบนี้ต่อไป
+            งบของหน้าต่าง 30 วันจะหมดภายในราวสองวัน
+          runbook_url: "docs/runbook.md#burn-fast"
+
+      # เร็ว: งบ 30 วันจะหมดในราว 5 วัน
+      - alert: ErrorBudgetBurnSlow
+        expr: |
+          (sli:bad:ratio_rate30m > (6 * 0.001))
+          and
+          (sli:bad:ratio_rate6h > (6 * 0.001))
+        for: 15m
+        labels:
+          severity: ticket
+          slo: availability
+        annotations:
+          summary: "เผา Error Budget เร็วกว่าที่ควร ({{ $labels.service }})"
+          description: >-
+            อาการไม่รุนแรงพอจะปลุกคน แต่ถ้าปล่อยไว้งบจะหมดก่อนสิ้นหน้าต่าง
+            ให้เปิดงานไว้ตามแก้ในเวลาทำการ
+          runbook_url: "docs/runbook.md#burn-slow"
+
+      # งบหมดแล้ว
+      - alert: ErrorBudgetExhausted
+        expr: slo:error_budget_remaining:ratio6h < 0
+        for: 10m
+        labels:
+          severity: ticket
+          slo: availability
+        annotations:
+          summary: "Error Budget หมดแล้ว ({{ $labels.service }})"
+          description: >-
+            ตามนโยบายของกลุ่ม ให้หยุดปล่อยฟีเจอร์ใหม่
+            และนำกำลังทั้งหมดไปทำงานที่ทำให้ความน่าเชื่อถือดีขึ้น
+          runbook_url: "docs/runbook.md#budget-exhausted"
+
+  - name: int531_latency
+    rules:
+      - alert: LatencySLOBreach
+        expr: sli:latency:ratio_rate5m < 0.95
+        for: 5m
+        labels:
+          severity: ticket
+          slo: latency
+        annotations:
+          summary: "คำขอที่เร็วกว่าเกณฑ์เหลือไม่ถึง 95% ({{ $labels.service }})"
+          description: >-
+            บริการยังตอบ 200 อยู่ แต่ช้าจนผู้ใช้รู้สึกได้
+            นี่คืออาการที่ SLI ด้าน availability อย่างเดียวจะมองไม่เห็น
+          runbook_url: "docs/runbook.md#latency"
+
+  - name: int531_symptoms
+    rules:
+      # กฎกลุ่มนี้เป็นสัญญาณประกอบสำหรับวินิจฉัย ไม่ใช่สำหรับปลุกคน
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "ดึงเมตริกจาก {{ $labels.instance }} ไม่ได้"
+          description: "อาจเป็นบริการล่ม หรือเป็นตัว Prometheus เองที่มีปัญหา"
+
+      - alert: DependencyDown
+        expr: app_dependency_up == 0
+        for: 2m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "บริการชั้นล่างของ {{ $labels.service }} ล้มเหลว"
+
+      - alert: QueueGrowing
+        expr: app_queue_depth > 200
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "คิวงานสะสมเกิน 200 แล้ว"
+          description: "เป็นสัญญาณ Saturation ที่มักมาก่อน SLI จะตก"
+
+      - alert: MemoryLeakSuspected
+        expr: deriv(app_memory_leaked_bytes[10m]) > 1048576
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "หน่วยความจำโตขึ้นต่อเนื่องเกิน 1 MB ต่อวินาที"
+
+      - alert: ServiceDownPage
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: page
+          slo: availability
+        annotations:
+          summary: "บริการหลักไม่ตอบสนอง ({{ $labels.service }}: {{ $labels.target }})"
+          description: >-
+            Blackbox probe ตรวจไม่พบ HTTP 200 จากปลายทางติดต่อกันเกิน 1 นาที
+            ผู้ใช้ไม่สามารถเข้าใช้งานระบบได้ทันที
+          runbook_url: "docs/runbook.md#service-down"
