@@ -7,7 +7,7 @@ import docx
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template_chaos_lab.docx"
-OUTPUT = HERE / "INT531_Lab_ทดสอบสถานการณ์ปัญหา_SLO_Group02_Bob.docx"
+OUTPUT = HERE.parent / "INT531_Lab_ทดสอบสถานการณ์ปัญหา_SLO_Group02_Bob.docx"
 
 
 def set_cell_text_preserve_style(cell, text: str) -> None:
