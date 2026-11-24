@@ -34,11 +34,11 @@ def main() -> None:
     # Table 6: Daily check log (Day 1 recorded today; Days 2-7 left for daily checks)
     t6 = doc.tables[6]
     set_cell_text(t6.rows[1].cells[1], "2026-11-25")
-    set_cell_text(t6.rows[1].cells[2], "02:30 น.")
-    set_cell_text(t6.rows[1].cells[3], "0")
+    set_cell_text(t6.rows[1].cells[2], "02:53 น.")
+    set_cell_text(t6.rows[1].cells[3], "1")
     set_cell_text(
         t6.rows[1].cells[4],
-        "ปกติ (100% scrape success); ตั้ง int531-check-collecting.timer รันอัตโนมัติ 09:00 น. ทุกวัน",
+        "เตือนเฉพาะไม่มี app_uptime_seconds (โหมด byo) และเพิ่งเริ่มเก็บ < 7 วัน; ทราฟฟิก 1.00 req/s, scrape 100%",
     )
 
     # Table 7: Section 6 report table for instructor
