@@ -215,10 +215,20 @@
       "datasource": { "type": "prometheus", "uid": "${DS}" },
       "gridPos": { "h": 7, "w": 12, "x": 0, "y": 20 },
       "targets": [
-        { "refId": "A", "expr": "app_queue_depth", "legendFormat": "ความลึกคิว" },
-        { "refId": "B", "expr": "app_inflight_requests", "legendFormat": "คำขอที่กำลังทำ" },
         {
-          "refId": "C",
+          "refId": "A",
+          "expr": "node:cpu_utilization:ratio5m * 100",
+          "legendFormat": "CPU ใช้งาน (%)"
+        },
+        {
+          "refId": "B",
+          "expr": "node:memory_utilization:ratio * 100",
+          "legendFormat": "RAM ใช้งาน (%)"
+        },
+        { "refId": "C", "expr": "app_queue_depth", "legendFormat": "ความลึกคิว" },
+        { "refId": "D", "expr": "app_inflight_requests", "legendFormat": "คำขอที่กำลังทำ" },
+        {
+          "refId": "E",
           "expr": "app_memory_leaked_bytes / 1048576",
           "legendFormat": "หน่วยความจำที่รั่ว (MB)"
         }

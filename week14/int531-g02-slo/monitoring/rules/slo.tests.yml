@@ -1,0 +1,60 @@
+evaluation_interval: 15s
+
+rule_files:
+  - sli.rules.yml
+  - slo.alerts.yml
+
+tests:
+  - interval: 1m
+    input_series:
+      # Simulated 50% error rate across 65m to verify ErrorBudgetBurnFast (5m & 1h > 14.4*0.001 for 2m)
+      - series: 'http_requests_total{service="plane",code="200"}'
+        values: '0+600x70'
+      - series: 'http_requests_total{service="plane",code="500"}'
+        values: '0+600x70'
+      - series: 'probe_success{service="plane",target="http://localhost:8080/api/instances/"}'
+        values: '1x60 0x10'
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: ErrorBudgetBurnFast
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              slo: availability
+              service: plane
+            exp_annotations:
+              summary: "เผา Error Budget เร็วผิดปกติ (plane)"
+              description: "อัตราคำขอที่ล้มเหลวอยู่ที่ 50% ซึ่งเกินกว่า 14.4 เท่าของงบที่ตั้งไว้ หากยังเป็นแบบนี้ต่อไป งบของหน้าต่าง 30 วันจะหมดภายในราวสองวัน"
+              runbook_url: "docs/runbook.md#burn-fast"
+      - eval_time: 62m
+        alertname: ServiceDownPage
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              slo: availability
+              service: plane
+              target: "http://localhost:8080/api/instances/"
+            exp_annotations:
+              summary: "บริการหลักไม่ตอบสนอง (plane: http://localhost:8080/api/instances/)"
+              description: "Blackbox probe ตรวจไม่พบ HTTP 200 จากปลายทางติดต่อกันเกิน 1 นาที ผู้ใช้ไม่สามารถเข้าใช้งานระบบได้ทันที"
+              runbook_url: "docs/runbook.md#service-down"
+
+  - interval: 1m
+    input_series:
+      # Simulated 3% sustained error rate across 380m to verify ErrorBudgetBurnSlow (30m & 6h > 6*0.001 for 15m)
+      - series: 'http_requests_total{service="plane",code="200"}'
+        values: '0+970x390'
+      - series: 'http_requests_total{service="plane",code="500"}'
+        values: '0+30x390'
+    alert_rule_test:
+      - eval_time: 380m
+        alertname: ErrorBudgetBurnSlow
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              slo: availability
+              service: plane
+            exp_annotations:
+              summary: "เผา Error Budget เร็วกว่าที่ควร (plane)"
+              description: "อาการไม่รุนแรงพอจะปลุกคน แต่ถ้าปล่อยไว้งบจะหมดก่อนสิ้นหน้าต่าง ให้เปิดงานไว้ตามแก้ในเวลาทำการ"
+              runbook_url: "docs/runbook.md#burn-slow"

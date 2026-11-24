@@ -24,12 +24,19 @@ scrape_configs:
         labels:
           service: "plane"
 
-  # Chaos Lab demo_service (port 18080 so it never collides with Plane on 8080)
-  - job_name: "demo"
+  # Node Exporter for host/VM CPU, memory, load, and disk saturation
+  - job_name: "node"
     static_configs:
-      - targets: ["localhost:18080"]
+      - targets: ["localhost:9100"]
         labels:
-          service: "demo"
+          service: "plane"
+
+  # Uncomment demo target below when running Chaos Lab scenarios on port 18080:
+  # - job_name: "demo"
+  #   static_configs:
+  #     - targets: ["localhost:18080"]
+  #       labels:
+  #         service: "demo"
 
   # Prometheus self-monitoring
   - job_name: "prometheus"
