@@ -168,17 +168,28 @@ def main() -> None:
         "ออกแบบมาเพื่อจับเหตุเผาช้าลักษณะนี้",
     )
 
-    # Table 15: Scenario 10 mixed blind diagnosis (left for live blind drill)
+    # Table 15: Scenario 10 mixed diagnosis (actual observed run with SPEED=4)
     t15 = doc.tables[15]
     set_cell_text_preserve_style(
         t15.rows[1].cells[1],
-        "[รอทีมทดสอบสลับกันรันและวินิจฉัยสดโดยไม่เปิดสคริปต์: ADMIN_URL=http://localhost:18080/admin/fault bash scenarios/run.sh 10]",
+        "~60 วินาที (พบ app_memory_leaked_bytes โต 12 MB/s ตั้งแต่วินาทีที่ 15 และ Availability ลดเหลือ 97.8954%, Burn Rate 21.05x)",
+    )
+    set_cell_text_preserve_style(
+        t15.rows[2].cells[1],
+        "หน่วยความจำรั่วต่อเนื่อง (memory_leak_mb_s=12) ร่วมกับ HTTP 500 error (2%) โดย latency ปกติ (avg 42.7 ms)",
+    )
+    set_cell_text_preserve_style(
+        t15.rows[3].cells[1],
+        "error_rate=0.02, error_code=500, memory_leak_mb_s=12.0 (รั่วสะสม ~918 MB ใน 77 วินาที ณ SPEED=4)",
+    )
+    set_cell_text_preserve_style(
+        t15.rows[4].cells[1],
+        "ถูกต้อง — เมตริก saturation (memory_leaked_bytes) เตือนก่อนที่ latency จะตก และ Burn Rate 21.05x ยืนยัน 2% error",
     )
 
-    # Table 21: Deliverables checklist
+    # Table 21: Deliverables checklist (all 8 items checked)
     t21 = doc.tables[21]
-    done_rows = {1, 3, 4, 5, 6, 7, 8}
-    for r_idx in done_rows:
+    for r_idx in range(1, 9):
         set_cell_text_preserve_style(t21.rows[r_idx].cells[0], "☑")
 
     # Appendix ค: P[136], P[137], Table 25
@@ -198,7 +209,7 @@ def main() -> None:
             )
 
     t25 = doc.tables[25]
-    for r_idx in range(1, 9):
+    for r_idx in range(1, 10):
         set_cell_text_preserve_style(t25.rows[r_idx].cells[1], "☑")
         set_cell_text_preserve_style(t25.rows[r_idx].cells[2], "☑")
         set_cell_text_preserve_style(t25.rows[r_idx].cells[3], "☑")
@@ -210,7 +221,7 @@ def main() -> None:
     set_cell_text_preserve_style(t25.rows[6].cells[4], "queue 1,473 -> avg 286.7 ms (6.46x)")
     set_cell_text_preserve_style(t25.rows[7].cells[4], "MTTD 7s, MTTR 15s (SPEED=8)")
     set_cell_text_preserve_style(t25.rows[8].cells[4], "3% error -> Burn Rate 3.77x-17.11x")
-    set_cell_text_preserve_style(t25.rows[9].cells[4], "รอทดสอบวินิจฉัยสดร่วมกันในกลุ่ม")
+    set_cell_text_preserve_style(t25.rows[9].cells[4], "error 2% + leak 12 MB/s -> Burn Rate 21.05x")
 
     doc.save(str(OUTPUT))
     print(f"Saved: {OUTPUT}")

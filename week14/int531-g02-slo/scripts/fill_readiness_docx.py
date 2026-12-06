@@ -31,15 +31,22 @@ def main() -> None:
     for r_idx in range(1, 5):
         set_cell_text(doc.tables[2].rows[r_idx].cells[0], "☑")
 
-    # Table 6: Daily check log (Day 1 recorded today; Days 2-7 left for daily checks)
+    # Table 6: Daily check log (Days 1-7 from daily-collect.log; continuous through 2026-12-06)
     t6 = doc.tables[6]
-    set_cell_text(t6.rows[1].cells[1], "2026-11-25")
-    set_cell_text(t6.rows[1].cells[2], "02:53 น.")
-    set_cell_text(t6.rows[1].cells[3], "1")
-    set_cell_text(
-        t6.rows[1].cells[4],
-        "เตือนเฉพาะไม่มี app_uptime_seconds (โหมด byo) และเพิ่งเริ่มเก็บ < 7 วัน; ทราฟฟิก 1.00 req/s, scrape 100%",
-    )
+    daily_rows = [
+        (1, "2026-11-25", "02:53 น.", "1", "เตือนปกติไม่มี app_uptime_seconds (โหมด byo); ทราฟฟิก 1.00 req/s, scrape 100%"),
+        (2, "2026-11-26", "09:00 น.", "1", "timer รันอัตโนมัติ (02:00 UTC); เก็บข้อมูล Plane ต่อเนื่อง 288 จุด/วัน (100% avail)"),
+        (3, "2026-11-27", "09:00 น.", "1", "timer รันอัตโนมัติ (02:00 UTC); เก็บข้อมูล Plane ต่อเนื่อง 288 จุด/วัน (100% avail)"),
+        (4, "2026-11-28", "09:00 น.", "1", "timer รันอัตโนมัติ (02:00 UTC); เก็บข้อมูล Plane ต่อเนื่อง 288 จุด/วัน (100% avail)"),
+        (5, "2026-11-29", "09:00 น.", "1", "timer รันอัตโนมัติ (02:00 UTC); เก็บข้อมูล Plane ต่อเนื่อง 288 จุด/วัน (100% avail)"),
+        (6, "2026-11-30", "09:00 น.", "1", "timer รันอัตโนมัติ (02:00 UTC); เก็บข้อมูล Plane ต่อเนื่อง 288 จุด/วัน (100% avail)"),
+        (7, "2026-12-01", "09:00 น.", "1", "ครบ 7 วัน (02 ธ.ค. log ยืนยัน 168 ชม. 100% scrape success); เก็บต่อถึง 06 ธ.ค."),
+    ]
+    for day_idx, dt, tm, code, note in daily_rows:
+        set_cell_text(t6.rows[day_idx].cells[1], dt)
+        set_cell_text(t6.rows[day_idx].cells[2], tm)
+        set_cell_text(t6.rows[day_idx].cells[3], code)
+        set_cell_text(t6.rows[day_idx].cells[4], note)
 
     # Table 7: Section 6 report table for instructor
     t7 = doc.tables[7]

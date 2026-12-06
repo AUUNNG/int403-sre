@@ -2,3 +2,14 @@
 [2026-11-24 19:18:00] page     resolved  ErrorBudgetBurnFast    service=demo       เผา Error Budget เร็วผิดปกติ (demo)  runbook=docs/runbook.md#burn-fast
 [2026-11-24 19:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
 [2026-11-24 19:20:31] ticket   firing    TargetDown             service=demo       ดึงเมตริกจาก localhost:18080 ไม่ได้
+[2026-11-24 19:21:15] page     firing    ErrorBudgetBurnFast    service=demo       เผา Error Budget เร็วผิดปกติ (demo)  runbook=docs/runbook.md#burn-fast
+[2026-11-24 19:23:15] page     resolved  ErrorBudgetBurnFast    service=demo       เผา Error Budget เร็วผิดปกติ (demo)  runbook=docs/runbook.md#burn-fast
+[2026-11-24 19:23:20] ticket   firing    ErrorBudgetBurnSlow    service=demo       เผา Error Budget เร็วกว่าที่ควร (demo)  runbook=docs/runbook.md#burn-slow
+[2026-11-24 19:24:31] ticket   resolved  TargetDown             service=demo       ดึงเมตริกจาก localhost:18080 ไม่ได้
+[2026-11-24 19:49:20] ticket   resolved  ErrorBudgetBurnSlow    service=demo       เผา Error Budget เร็วกว่าที่ควร (demo)  runbook=docs/runbook.md#burn-slow
+[2026-11-24 20:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
+[2026-11-24 21:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
+[2026-11-24 22:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
+[2026-11-24 23:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
+[2026-11-25 00:18:20] ticket   firing    ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted
+[2026-11-25 01:18:20] ticket   resolved  ErrorBudgetExhausted   service=demo       Error Budget หมดแล้ว (demo)  runbook=docs/runbook.md#budget-exhausted

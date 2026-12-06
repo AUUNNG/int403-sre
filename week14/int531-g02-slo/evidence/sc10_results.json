@@ -1,0 +1,341 @@
+{
+  "stdout": "\n============================================================\n สถานการณ์ 10 — mixed\n อาการผสม สำหรับฝึกวินิจฉัยโดยไม่รู้คำตอบล่วงหน้า\n============================================================\n      เปิดอีกหน้าต่างแล้วรัน:  python3 app/slo_watch.py\n      และอีกหน้าต่าง:         python3 app/loadgen.py --rps 10\n      ชุดไฟล์เวอร์ชัน 1.2.0   ตัวคูณความเร็ว SPEED=4\n\n\n      รออีก   3 วินาที \n      รออีก   2 วินาที \n      รออีก   1 วินาที \n                          \n      ห้ามอ่านสคริปต์นี้ก่อนทำ ให้ใช้แดชบอร์ดกับเมตริกหาคำตอบเอง\n\n      รออีก  75 วินาที \n      รออีก  74 วินาที \n      รออีก  73 วินาที \n      รออีก  72 วินาที \n      รออีก  71 วินาที \n      รออีก  70 วินาที \n      รออีก  69 วินาที \n      รออีก  68 วินาที \n      รออีก  67 วินาที \n      รออีก  66 วินาที \n      รออีก  65 วินาที \n      รออีก  64 วินาที \n      รออีก  63 วินาที \n      รออีก  62 วินาที \n      รออีก  61 วินาที \n      รออีก  60 วินาที \n      รออีก  59 วินาที \n      รออีก  58 วินาที \n      รออีก  57 วินาที \n      รออีก  56 วินาที \n      รออีก  55 วินาที \n      รออีก  54 วินาที \n      รออีก  53 วินาที \n      รออีก  52 วินาที \n      รออีก  51 วินาที \n      รออีก  50 วินาที \n      รออีก  49 วินาที \n      รออีก  48 วินาที \n      รออีก  47 วินาที \n      รออีก  46 วินาที \n      รออีก  45 วินาที \n      รออีก  44 วินาที \n      รออีก  43 วินาที \n      รออีก  42 วินาที \n      รออีก  41 วินาที \n      รออีก  40 วินาที \n      รออีก  39 วินาที \n      รออีก  38 วินาที \n      รออีก  37 วินาที \n      รออีก  36 วินาที \n      รออีก  35 วินาที \n      รออีก  34 วินาที \n      รออีก  33 วินาที \n      รออีก  32 วินาที \n      รออีก  31 วินาที \n      รออีก  30 วินาที \n      รออีก  29 วินาที \n      รออีก  28 วินาที \n      รออีก  27 วินาที \n      รออีก  26 วินาที \n      รออีก  25 วินาที \n      รออีก  24 วินาที \n      รออีก  23 วินาที \n      รออีก  22 วินาที \n      รออีก  21 วินาที \n      รออีก  20 วินาที \n      รออีก  19 วินาที \n      รออีก  18 วินาที \n      รออีก  17 วินาที \n      รออีก  16 วินาที \n      รออีก  15 วินาที \n      รออีก  14 วินาที \n      รออีก  13 วินาที \n      รออีก  12 วินาที \n      รออีก  11 วินาที \n      รออีก  10 วินาที \n      รออีก   9 วินาที \n      รออีก   8 วินาที \n      รออีก   7 วินาที \n      รออีก   6 วินาที \n      รออีก   5 วินาที \n      รออีก   4 วินาที \n      รออีก   3 วินาที \n      รออีก   2 วินาที \n      รออีก   1 วินาที \n                          \n[09:57:24] เฉลย\nความผิดปกติที่ตั้งอยู่ในขณะนี้\n----------------------------------------------------------\n   cpu_burn_pct         0          เผา CPU (% ของหนึ่งคอร์)\n   dependency_fail      0.0        สัดส่วนที่บริการชั้นล่างล้มเหลว\n   dependency_ms        0          บริการชั้นล่างช้าเพิ่ม (มิลลิวินาที)\n   error_code           500        รหัสที่ใช้ตอบเมื่อฉีดความผิดพลาด\n * error_rate           0.02       สัดส่วนคำขอที่ตอบผิดพลาด\n   hard_down            0          ล่มทั้งบริการ (1 = ล่ม)\n   latency_jitter_ms    0          สุ่มหน่วงเพิ่มได้ถึง (มิลลิวินาที)\n   latency_ms           0          หน่วงเพิ่ม (มิลลิวินาที)\n   latency_pct          1.0        หน่วงกี่สัดส่วนของคำขอ\n * memory_leak_mb_s     12.0       หน่วยความจำรั่ว (MB ต่อวินาที)\n   queue_growth         0.0        คิวโตขึ้น (หน่วยต่อวินาที)\n----------------------------------------------------------\nบรรทัดที่มี * คือที่กำลังมีผลอยู่\n\n[09:57:24] จบสถานการณ์ — ความผิดปกติถูกล้างแล้ว\nความผิดปกติที่ตั้งอยู่ในขณะนี้\n----------------------------------------------------------\n   cpu_burn_pct         0          เผา CPU (% ของหนึ่งคอร์)\n   dependency_fail      0.0        สัดส่วนที่บริการชั้นล่างล้มเหลว\n   dependency_ms        0          บริการชั้นล่างช้าเพิ่ม (มิลลิวินาที)\n   error_code           500        รหัสที่ใช้ตอบเมื่อฉีดความผิดพลาด\n   error_rate           0.0        สัดส่วนคำขอที่ตอบผิดพลาด\n   hard_down            0          ล่มทั้งบริการ (1 = ล่ม)\n   latency_jitter_ms    0          สุ่มหน่วงเพิ่มได้ถึง (มิลลิวินาที)\n   latency_ms           0          หน่วงเพิ่ม (มิลลิวินาที)\n   latency_pct          1.0        หน่วงกี่สัดส่วนของคำขอ\n   memory_leak_mb_s     0.0        หน่วยความจำรั่ว (MB ต่อวินาที)\n   queue_growth         0.0        คิวโตขึ้น (หน่วยต่อวินาที)\n----------------------------------------------------------\nไม่มีความผิดปกติใดถูกฉีดอยู่\n",
+  "samples": [
+    {
+      "t": 0.2,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 122   (ล้มเหลว 0)\n\n SLI availability  : 100.0000%   ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป:    0.0%  [..................................]\n Error budget เหลือ:  100.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :   0.00 เท่า   คาดว่างบจะหมดใน ไม่หมด\n\n สถานะ            : OK  อยู่ในเกณฑ์\n ความผิดปกติที่ฉีด : error_code=500, latency_pct=1\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 0 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=   5s  ส่ง=   100  สำเร็จ=   100  ล้มเหลว=    0  อัตราสำเร็จ=100.00%  หน่วงเฉลี่ย=  44.8ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 0",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.0",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 0.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 5.3,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 225   (ล้มเหลว 0)\n\n SLI availability  : 100.0000%   ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป:    0.0%  [..................................]\n Error budget เหลือ:  100.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :   0.00 เท่า   คาดว่างบจะหมดใน ไม่หมด\n\n สถานะ            : OK  อยู่ในเกณฑ์\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 24 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  10s  ส่ง=   201  สำเร็จ=   201  ล้มเหลว=    0  อัตราสำเร็จ=100.00%  หน่วงเฉลี่ย=  44.1ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 25165824",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 10.4,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 327   (ล้มเหลว 2)\n\n SLI availability  : 99.3884%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป:  611.6%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :   6.12 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : TICKET  เผาเร็วกว่าที่ควร\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 84 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  15s  ส่ง=   301  สำเร็จ=   299  ล้มเหลว=    2  อัตราสำเร็จ= 99.34%  หน่วงเฉลี่ย=  44.0ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 88080384",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 15.5,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 430   (ล้มเหลว 3)\n\n SLI availability  : 99.3023%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป:  697.7%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :   6.98 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : TICKET  เผาเร็วกว่าที่ควร\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 144 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  20s  ส่ง=   402  สำเร็จ=   399  ล้มเหลว=    3  อัตราสำเร็จ= 99.25%  หน่วงเฉลี่ย=  43.7ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 150994944",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 20.7,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 532   (ล้มเหลว 6)\n\n SLI availability  : 98.8722%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1127.8%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  11.28 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : TICKET  เผาเร็วกว่าที่ควร\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 204 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  25s  ส่ง=   502  สำเร็จ=   497  ล้มเหลว=    5  อัตราสำเร็จ= 99.00%  หน่วงเฉลี่ย=  43.1ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 213909504",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 25.8,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 634   (ล้มเหลว 6)\n\n SLI availability  : 99.0536%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป:  946.4%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :   9.46 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : TICKET  เผาเร็วกว่าที่ควร\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 264 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  30s  ส่ง=   602  สำเร็จ=   596  ล้มเหลว=    6  อัตราสำเร็จ= 99.00%  หน่วงเฉลี่ย=  43.2ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 276824064",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 30.9,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 739   (ล้มเหลว 9)\n\n SLI availability  : 98.7821%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1217.9%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  12.18 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : TICKET  เผาเร็วกว่าที่ควร\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 324 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  35s  ส่ง=   702  สำเร็จ=   695  ล้มเหลว=    7  อัตราสำเร็จ= 99.00%  หน่วงเฉลี่ย=  43.2ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 339738624",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 36.1,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 842   (ล้มเหลว 12)\n\n SLI availability  : 98.5748%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1425.2%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  14.25 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : TICKET  เผาเร็วกว่าที่ควร\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 384 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  40s  ส่ง=   805  สำเร็จ=   795  ล้มเหลว=   10  อัตราสำเร็จ= 98.76%  หน่วงเฉลี่ย=  43.1ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 402653184",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 41.2,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 944   (ล้มเหลว 16)\n\n SLI availability  : 98.3051%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1694.9%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  16.95 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 444 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  45s  ส่ง=   905  สำเร็จ=   892  ล้มเหลว=   13  อัตราสำเร็จ= 98.56%  หน่วงเฉลี่ย=  43.0ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 465567744",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 46.3,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1046   (ล้มเหลว 18)\n\n SLI availability  : 98.2792%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1720.8%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  17.21 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 504 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  50s  ส่ง=  1005  สำเร็จ=   988  ล้มเหลว=   17  อัตราสำเร็จ= 98.31%  หน่วงเฉลี่ย=  42.9ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 528482304",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 51.4,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1151   (ล้มเหลว 21)\n\n SLI availability  : 98.1755%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1824.5%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  18.25 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 0  รั่ว 564 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  55s  ส่ง=  1107  สำเร็จ=  1088  ล้มเหลว=   19  อัตราสำเร็จ= 98.28%  หน่วงเฉลี่ย=  42.9ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 591396864",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 56.6,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1253   (ล้มเหลว 24)\n\n SLI availability  : 98.0846%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1915.4%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  19.15 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 624 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  60s  ส่ง=  1207  สำเร็จ=  1186  ล้มเหลว=   21  อัตราสำเร็จ= 98.26%  หน่วงเฉลี่ย=  42.8ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 654311424",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 61.7,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1355   (ล้มเหลว 27)\n\n SLI availability  : 98.0074%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1992.6%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  19.93 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 696 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  65s  ส่ง=  1306  สำเร็จ=  1280  ล้มเหลว=   26  อัตราสำเร็จ= 98.01%  หน่วงเฉลี่ย=  42.7ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 729808896",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 66.8,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1457   (ล้มเหลว 27)\n\n SLI availability  : 98.1469%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 1853.1%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  18.53 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 756 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  70s  ส่ง=  1407  สำเร็จ=  1380  ล้มเหลว=   27  อัตราสำเร็จ= 98.08%  หน่วงเฉลี่ย=  42.8ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 792723456",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 72.0,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1560   (ล้มเหลว 33)\n\n SLI availability  : 97.8846%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 2115.4%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  21.15 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 1  รั่ว 816 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  75s  ส่ง=  1507  สำเร็จ=  1478  ล้มเหลว=   29  อัตราสำเร็จ= 98.08%  หน่วงเฉลี่ย=  42.8ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 855638016",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    },
+    {
+      "t": 77.1,
+      "slo_watch": "================================================================\n INT531 SLO WATCH 1.2.0   ดูที่ /api/transcribe\n เป้าหมาย: availability 99.9000% | latency 99.0000% ภายใน 1s\n บริการที่วัด: เวอร์ชัน 1.2.0\n================================================================\n คำขอสะสมทั้งหมด   : 1663   (ล้มเหลว 35)\n\n SLI availability  : 97.8954%   ไม่ผ่าน\n SLI latency       : 100.0000%   ผ่าน\n\n Error budget ใช้ไป: 2104.6%  [##################################]\n Error budget เหลือ:    0.0%  (ยอมให้พลาดได้อีก 0 คำขอ)\n Burn rate         :  21.05 เท่า   คาดว่างบจะหมดใน หมดแล้ว\n\n สถานะ            : PAGE  เผาเร็วมาก ต้องเรียกคนทันที\n ความผิดปกติที่ฉีด : error_code=500, error_rate=0.02, latency_pct=1, memory_leak_mb_s=12\n สัญญาณประกอบ      : คิว 0  กำลังทำ 0  รั่ว 876 MB  ชั้นล่าง ปกติ\n================================================================\n",
+      "loadgen": "t=  80s  ส่ง=  1608  สำเร็จ=  1573  ล้มเหลว=   35  อัตราสำเร็จ= 97.82%  หน่วงเฉลี่ย=  42.7ms  คิวค้าง=1",
+      "fault_lines": [
+        "app_queue_depth 0.0",
+        "app_memory_leaked_bytes 918552576",
+        "app_dependency_up 1",
+        "app_fault_active{kind=\"cpu_burn_pct\"} 0.0",
+        "app_fault_active{kind=\"dependency_fail\"} 0.0",
+        "app_fault_active{kind=\"dependency_ms\"} 0.0",
+        "app_fault_active{kind=\"error_code\"} 500.0",
+        "app_fault_active{kind=\"error_rate\"} 0.02",
+        "app_fault_active{kind=\"hard_down\"} 0.0",
+        "app_fault_active{kind=\"latency_jitter_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_ms\"} 0.0",
+        "app_fault_active{kind=\"latency_pct\"} 1.0",
+        "app_fault_active{kind=\"memory_leak_mb_s\"} 12.0",
+        "app_fault_active{kind=\"queue_growth\"} 0.0"
+      ]
+    }
+  ]
+}

@@ -19,15 +19,17 @@
 | [monitoring/rules/slo.tests.yml](monitoring/rules/slo.tests.yml) | Unit test กฎแจ้งเตือนสำหรับ `promtool test rules` |
 | [evidence/alerts.log](evidence/alerts.log) | หลักฐานการยิง Alert จริง (`firing` และ `resolved`) |
 | [evidence/chaos_results.json](evidence/chaos_results.json) | ผลวัดดิบของ 5.2 และสถานการณ์ 01–08 |
-| [evidence/screenshots/](evidence/screenshots/) | โฟลเดอร์สำหรับเก็บภาพหน้าจอ Grafana / Prometheus |
+| [evidence/sc10_results.json](evidence/sc10_results.json) | ผลวัดดิบของสถานการณ์ 10 (`Mixed`) |
+| [evidence/plane_loadtest.log](evidence/plane_loadtest.log) | ผลทดสอบโหลด `loadgen.py` (`20 rps`, `602` คำขอ) บน Plane |
+| [evidence/baseline_14d_summary.json](evidence/baseline_14d_summary.json) | สรุปค่าพื้นฐานรายวันตลอด 11 วัน (`3,349` จุด) จาก Prometheus |
+| [evidence/daily-collect.log](evidence/daily-collect.log) | บันทึกผลตรวจประจำวันจาก `int531-check-collecting.timer` |
+| [evidence/screenshots/plane_7d_baseline.png](evidence/screenshots/plane_7d_baseline.png) | กราฟค่าพื้นฐาน 11 วันของ Plane (ฝังในใบงาน `.docx` แล้ว) |
 | [scripts/docx_helpers.py](scripts/docx_helpers.py) | ฟังก์ชันกลางสำหรับกรอกและตรวจฟอนต์ `.docx` |
 | [scripts/fill_readiness_docx.py](scripts/fill_readiness_docx.py) | สคริปต์กรอกใบเตรียมก่อนเริ่มจาก `template_readiness.docx` |
 | [scripts/fill_worksheet_docx.py](scripts/fill_worksheet_docx.py) | สคริปต์กรอกใบงาน SLI/SLO/SLA จาก `template_worksheet.docx` |
 | [scripts/fill_docx.py](scripts/fill_docx.py) | สคริปต์กรอกคู่มือ Chaos Lab จาก `template_chaos_lab.docx` |
 | [scripts/collect_7d_summary.py](scripts/collect_7d_summary.py) | สคริปต์ดึงสรุปค่าพื้นฐานรายวันและ 7 วันจาก Prometheus |
 
-## รายการที่รอทำต่อ (ตามเวลาจริง / ร่วมกันในทีม)
-- ส่งตารางข้อ 6 จากใบเตรียมก่อนเริ่มให้อาจารย์ และบันทึกผลตรวจประจำวันวันที่ 2–7
-- เมื่อครบ 7 วัน (`2026-12-02`) รัน `collect_7d_summary.py` แล้วเติมข้อ 5–8 ใน `fill_worksheet_docx.py`
-- ทดสอบสถานการณ์ 10 (`ADMIN_URL=http://localhost:18080/admin/fault bash scenarios/run.sh 10`) แบบไม่เปิดสคริปต์แล้วเติมใน `fill_docx.py`
-- แคปภาพหน้าจอ Grafana (`http://10.13.104.136:3000`) / Prometheus (`http://10.13.104.136:9090`) ใส่ใน `evidence/screenshots/`
+## รายการที่เสร็จแล้วและคงเหลือ
+- เอกสาร Word ทั้ง 3 ฉบับกรอกข้อมูลจริงครบแล้ว (คงฟอนต์ `TH SarabunPSK` และขนาดเดิม พร้อมฝังกราฟในใบงาน)
+- คงเหลือเฉพาะติ๊กข้อ 7 ในใบเตรียมก่อนเริ่มหลังส่งตารางข้อ 6 ให้อาจารย์ และแนบภาพหน้าจอ UI เพิ่มเติมใน `evidence/screenshots/` หากต้องการ

@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import docx
+from docx.shared import Inches
 from docx_helpers import (
     replace_ellipsis_runs,
     set_cell_text,
@@ -14,6 +15,7 @@ from docx_helpers import (
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template_worksheet.docx"
 OUTPUT = HERE.parent / "INT531_ใบงาน_SLI_SLO_SLA_Monitoring_Group02_Bob.docx"
+CHART_PATH = HERE.parent / "evidence" / "screenshots" / "plane_7d_baseline.png"
 
 
 def main() -> None:
@@ -28,10 +30,10 @@ def main() -> None:
         ],
     )
     # P[5]: วันที่เริ่ม ………………… กำหนดส่ง ………………… ผู้ตรวจ ………………… (keep ผู้ตรวจ blank)
-    replace_ellipsis_runs(doc.paragraphs[5], ["25 พ.ย. 2569", "2 ธ.ค. 2569"])
+    replace_ellipsis_runs(doc.paragraphs[5], ["25 พ.ย. 2569", "6 ธ.ค. 2569"])
 
-    # Table 0: Deliverables checklist (Phase A items checked; Day-7 items 3-6 stay ☐)
-    for r_idx in (1, 2, 7, 8, 9):
+    # Table 0: Deliverables checklist (all 9 items completed)
+    for r_idx in range(1, 10):
         set_cell_text(doc.tables[0].rows[r_idx].cells[0], "☑")
 
     # Table 2: Section 2 SLI / SLO / SLA definitions
@@ -154,13 +156,99 @@ def main() -> None:
     for r_idx in (1, 2, 3):
         set_cell_text(doc.tables[8].rows[r_idx].cells[0], "☑")
 
-    # Table 9: Section 5.2 Day 1 observed baseline (Days 2-7, Min, Median kept blank until Day 7)
+    # P[53] + P[54]: Embed 7-day/11-day baseline chart
+    for r in doc.paragraphs[53].runs:
+        if "☐" in r.text:
+            r.text = "☑ แนบแล้ว (evidence/screenshots/plane_7d_baseline.png)"
+    if CHART_PATH.exists():
+        doc.paragraphs[54].add_run().add_picture(str(CHART_PATH), width=Inches(6.0))
+
+    # Table 9: Section 5.2 7-day observed baseline + Min + Median
     t9 = doc.tables[9]
-    set_cell_text(t9.rows[1].cells[1], "100.00% (median 100.00%)")
-    set_cell_text(t9.rows[1].cells[2], "99.64% min / 100.00% median")
-    set_cell_text(
-        t9.rows[1].cells[3],
-        "2026-11-25 เริ่มเก็บ 01:47 น. ผ่าน int531-probe :9105 (Chaos Lab รันแยกพอร์ต 18080)",
+    baseline_rows = [
+        (1, "100.00% (med 100.00%)", "99.6403% min / 100.00% med", "2026-11-25 (266 จุด เริ่มเก็บ 01:47 น.; Chaos Lab แยกพอร์ต 18080)"),
+        (2, "100.00% (med 100.00%)", "99.6390% min / 100.00% med", "2026-11-26 (288 จุด เก็บต่อเนื่องครบ 24 ชม.)"),
+        (3, "100.00% (med 100.00%)", "99.6403% min / 100.00% med", "2026-11-27 (288 จุด เก็บต่อเนื่องครบ 24 ชม.)"),
+        (4, "100.00% (med 100.00%)", "99.6403% min / 100.00% med", "2026-11-28 (288 จุด เก็บต่อเนื่องครบ 24 ชม.)"),
+        (5, "100.00% (med 100.00%)", "99.6403% min / 100.00% med", "2026-11-29 (288 จุด เก็บต่อเนื่องครบ 24 ชม.)"),
+        (6, "100.00% (med 100.00%)", "99.6403% min / 100.00% med", "2026-11-30 (288 จุด เก็บต่อเนื่องครบ 24 ชม.)"),
+        (7, "100.00% (med 100.00%)", "99.6403% min / 100.00% med", "2026-12-01 (288 จุด; เก็บต่อเนื่องถึง 2026-12-06 รวม 3,349 จุด)"),
+        (8, "100.0000%", "99.6390%", "p50=25.0 ms, p99 max=134.5 ms; loadgen 20 rps 602 reqs = 100% (avg 10.5 ms)"),
+        (9, "100.0000%", "100.0000%", "CPU med 1.83% (max 10.13%), RAM med 14.96% (max 20.72%)"),
+    ]
+    for r_idx, v1, v2, note in baseline_rows:
+        set_cell_text(t9.rows[r_idx].cells[1], v1)
+        set_cell_text(t9.rows[r_idx].cells[2], v2)
+        set_cell_text(t9.rows[r_idx].cells[3], note)
+
+    # Table 11: Section 6.2 Data-backed SLO 1 & SLO 2
+    t11 = doc.tables[11]
+    slo_rows = [
+        (1, "SLI ตัวที่ 1 (Availability)", "SLI ตัวที่ 2 (Latency <= 1.0s)"),
+        (2, "100.0000%", "100.0000%"),
+        (3, "100.0000%", "99.6390%"),
+        (4, "99.9%", "99.0% (ภายใน 1.0 วินาที)"),
+        (5, "☐ 7 วัน ☐ 28 วัน ☑ 30 วัน", "☐ 7 วัน ☐ 28 วัน ☑ 30 วัน"),
+        (6, "☑ Rolling ☐ Calendar", "☑ Rolling ☐ Calendar"),
+        (
+            7,
+            "วัดจริงได้ 100% ตลอด 11 วัน แต่ห้ามตั้ง 100% จึงตั้ง 99.9% เพื่อเหลืองบ 43 นาที 12 วินาทีสำหรับอัปเดตและบำรุงรักษา",
+            "ค่าต่ำสุดในหน้าต่าง 5 นาทีตลอด 11 วันคือ 99.639% (p99 max 134.5 ms, load 20 rps max 156.5 ms) จึงตั้ง 99.0% เผื่อ burst เล็กน้อย",
+        ),
+    ]
+    for r_idx, s1, s2 in slo_rows:
+        set_cell_text(t11.rows[r_idx].cells[1], s1)
+        set_cell_text(t11.rows[r_idx].cells[2], s2)
+
+    # Table 13 & P[71], P[72]: Section 7.3 & 7.4 Error Budget & Burn Rate calculations
+    t13 = doc.tables[13]
+    budget_rows = [
+        (1, "99.9%", "99.0%"),
+        (2, "0.1% (0.001)", "1.0% (0.01)"),
+        (3, "43.2 นาที (43 นาที 12 วินาที)", "432 นาที (7 ชั่วโมง 12 นาที)"),
+        (4, "100.0000%", "100.0000% (min 99.6390%)"),
+        (5, "0.0% (ไม่เสียเลยตลอด 11 วัน)", "0.0% ที่ค่ากลาง (< 36.1% ที่จุดต่ำสุดช่วงสั้น)"),
+        (6, "100.0% (43 นาที 12 วินาที)", "100.0% (7 ชั่วโมง 12 นาที)"),
+    ]
+    for r_idx, b1, b2 in budget_rows:
+        set_cell_text(t13.rows[r_idx].cells[1], b1)
+        set_cell_text(t13.rows[r_idx].cells[2], b2)
+
+    set_paragraph_text(
+        doc.paragraphs[71],
+        "ขั้นที่ 1 (Error Budget): SLO 99.9% -> Error Budget = 100% - 99.9% = 0.1% (0.001); "
+        "ใน 30 วัน (43,200 นาที) ยอมให้เสียได้ = 43,200 x 0.001 = 43.2 นาที (43 นาที 12 วินาที); "
+        "SLO 99.0% -> Error Budget = 1.0% (0.01) = 43,200 x 0.01 = 432 นาที (7 ชั่วโมง 12 นาที)",
+    )
+    set_paragraph_text(
+        doc.paragraphs[72],
+        "ขั้นที่ 2 (Burn Rate): ค่าจริง Plane SLI = 100.0% -> Burn Rate = (1 - 1.0) / 0.001 = 0 เท่า; "
+        "เทียบเหตุการณ์ทดสอบ Chaos 10 (error 2%, SLI = 97.8954%) -> Burn Rate = (1 - 0.978954) / 0.001 = 21.05 เท่า "
+        "(งบ 30 วันหมดใน 30 / 21.05 = 1.43 วัน) และเกณฑ์ page 14.4x หมดใน 30 / 14.4 = 2.08 วัน",
+    )
+
+    # Table 15, Table 16 & P[80]: Section 8.1 & 8.2 SLA Draft
+    t15 = doc.tables[15]
+    sla_rows = [
+        (1, "สมาชิกกลุ่ม 02, ผู้ใช้ระบบ Capstone และอาจารย์ผู้สอนรายวิชา INT531"),
+        (2, "ความพร้อมใช้งาน (Availability) และเวลาตอบสนองภายใน 1.0 วินาทีของบริการ Plane (10.13.104.136:8080)"),
+        (3, "Availability >= 99.5% (ไม่เกิน 3 ชม. 36 นาที/30 วัน) และ Latency <= 1.0s >= 95.0%"),
+        (4, "30 วัน แบบ Calendar (รายเดือน)"),
+        (5, "ช่วงบำรุงรักษาที่แจ้งล่วงหน้าอย่างน้อย 24 ชม., เหตุขัดข้องจากเครือข่าย/ไฟฟ้าส่วนกลาง และรอบทดสอบ Chaos Lab"),
+        (6, "จัดทำ Postmortem ภายใน 48 ชม., หยุดปล่อยฟีเจอร์ใหม่เพื่อแก้ความเสถียร และรายงานแนวทางแก้ไข"),
+        (7, "Change Owner (นายยุทธภูมิ ฮาบพนม) สรุปรายงานจาก Prometheus/Grafana ทุกสิ้นเดือน (ทุก 30 วัน)"),
+    ]
+    for r_idx, ans in sla_rows:
+        set_cell_text(t15.rows[r_idx].cells[1], ans)
+
+    for r_idx in range(1, 5):
+        set_cell_text(doc.tables[16].rows[r_idx].cells[0], "☑")
+
+    set_paragraph_text(
+        doc.paragraphs[80],
+        "ช่องว่างด้าน Availability เท่ากับ 0.4% (SLO 99.9% - SLA 99.5%) หรือคิดเป็นเวลา 2 ชั่วโมง 52 นาที 48 วินาที "
+        "(3 ชม. 36 นาที ลบ 43 นาที 12 วินาที) และด้าน Latency เท่ากับ 4.0% (99.0% - 95.0%) "
+        "ช่องว่างนี้มีไว้เป็นกันชนให้ทีมตรวจพบจาก Burn Rate Alert และแก้ไขภายในกรอบ SLO ก่อนที่จะผิดสัญญา SLA ภายนอก",
     )
 
     # Table 17: Section 9.1 Four Golden Signals
@@ -253,14 +341,17 @@ def main() -> None:
     for r_idx, ans in review_rows:
         set_cell_text(t25.rows[r_idx].cells[1], ans)
 
-    # Appendix ค: P[121] & Table 29 (mark Phase A completed rows; keep evaluator column empty)
+    # Appendix ค: P[121] & Table 29 (mark all 8 completed deliverables; keep evaluator column empty)
     replace_ellipsis_runs(doc.paragraphs[121], ["02 (Bob)"])
     t29 = doc.tables[29]
-    for r_idx in (1, 6, 7, 8):
+    for r_idx in range(1, 9):
         set_cell_text(t29.rows[r_idx].cells[1], "☑")
         set_cell_text(t29.rows[r_idx].cells[2], "☑")
     set_cell_text(t29.rows[1].cells[4], "PromQL + >0 guard ผ่านแล้ว")
-    set_cell_text(t29.rows[2].cells[4], "เริ่มเก็บ 25 พ.ย. รอครบ 2 ธ.ค.")
+    set_cell_text(t29.rows[2].cells[4], "ครบ 11 วัน (3,349 จุด) + โหลดเทส 20 rps 602 reqs")
+    set_cell_text(t29.rows[3].cells[4], "SLO Avail 99.9% / Lat 99.0% (30d Rolling)")
+    set_cell_text(t29.rows[4].cells[4], "คำนวณครบ 43.2 นาที / 7 ชม. 12 นาที และ Burn Rate")
+    set_cell_text(t29.rows[5].cells[4], "SLA 99.5% / 95.0% มีช่องว่าง 0.4% (2 ชม. 52 นาที 48 วิ)")
     set_cell_text(t29.rows[6].cells[4], "Prometheus + node-exporter + Grafana ครบ 4 สัญญาณ")
     set_cell_text(t29.rows[7].cells[4], "promtool test rules + alerts.log + runbook ครบ")
     set_cell_text(t29.rows[8].cells[4], "กำหนดนโยบาย 4 ระดับและรอบทบทวนแล้ว")
