@@ -1,0 +1,119 @@
+{
+  "service": "plane",
+  "window_start_local": "2026-12-03T00:00:00+07:00",
+  "window_end_utc": "2026-12-09T09:46:24.549936+00:00",
+  "availability": {
+    "daily": {
+      "2026-12-03": {
+        "count": 288,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      },
+      "2026-12-04": {
+        "count": 288,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      },
+      "2026-12-05": {
+        "count": 288,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      },
+      "2026-12-06": {
+        "count": 288,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      },
+      "2026-12-07": {
+        "count": 288,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      },
+      "2026-12-08": {
+        "count": 288,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      },
+      "2026-12-09": {
+        "count": 202,
+        "min_pct": 100.0,
+        "median_pct": 100.0
+      }
+    },
+    "overall": {
+      "total_samples": 1930,
+      "min_pct": 100.0,
+      "median_pct": 100.0
+    }
+  },
+  "latency": {
+    "daily": {
+      "2026-12-03": {
+        "count": 288,
+        "min_pct": 99.6403,
+        "median_pct": 100.0
+      },
+      "2026-12-04": {
+        "count": 288,
+        "min_pct": 99.6403,
+        "median_pct": 100.0
+      },
+      "2026-12-05": {
+        "count": 288,
+        "min_pct": 99.639,
+        "median_pct": 100.0
+      },
+      "2026-12-06": {
+        "count": 288,
+        "min_pct": 99.639,
+        "median_pct": 100.0
+      },
+      "2026-12-07": {
+        "count": 288,
+        "min_pct": 99.639,
+        "median_pct": 100.0
+      },
+      "2026-12-08": {
+        "count": 288,
+        "min_pct": 99.639,
+        "median_pct": 100.0
+      },
+      "2026-12-09": {
+        "count": 202,
+        "min_pct": 98.8848,
+        "median_pct": 100.0
+      }
+    },
+    "overall": {
+      "total_samples": 1930,
+      "min_pct": 98.8848,
+      "median_pct": 100.0
+    }
+  },
+  "extras": {
+    "p50_ms": {
+      "n": 1930,
+      "min": 25.0,
+      "median": 25.0,
+      "max": 25.87
+    },
+    "p99_ms": {
+      "n": 1930,
+      "min": 49.5,
+      "median": 49.5,
+      "max": 2310.0
+    },
+    "cpu_pct": {
+      "n": 1930,
+      "min": 1.69,
+      "median": 1.84,
+      "max": 9.56
+    },
+    "mem_pct": {
+      "n": 1930,
+      "min": 14.92,
+      "median": 15.17,
+      "max": 21.06
+    }
+  }
+}

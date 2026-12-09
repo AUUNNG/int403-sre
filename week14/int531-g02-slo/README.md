@@ -20,8 +20,13 @@
 | [evidence/alerts.log](evidence/alerts.log) | หลักฐานการยิง Alert จริง (`firing` และ `resolved`) |
 | [evidence/chaos_results.json](evidence/chaos_results.json) | ผลวัดดิบของ 5.2 และสถานการณ์ 01–08 |
 | [evidence/sc10_results.json](evidence/sc10_results.json) | ผลวัดดิบของสถานการณ์ 10 (`Mixed`) |
-| [evidence/plane_loadtest.log](evidence/plane_loadtest.log) | ผลทดสอบโหลด `loadgen.py` (`20 rps`, `602` คำขอ) บน Plane |
-| [evidence/baseline_14d_summary.json](evidence/baseline_14d_summary.json) | สรุปค่าพื้นฐานรายวันตลอด 11 วัน (`3,349` จุด) จาก Prometheus |
+| [evidence/plane_loadtest.log](evidence/plane_loadtest.log) | ผลทดสอบโหลด `loadgen.py` (`20 rps`, `602` คำขอ) บน Plane (`2026-12-06`) |
+| [evidence/plane_loadtest_20261209_flat40.log](evidence/plane_loadtest_20261209_flat40.log) | ผลทดสอบโหลด `flat 40 rps` (`2,397` คำขอ) บน Plane (`2026-12-09`) |
+| [evidence/plane_loadtest_20261209_wave40.log](evidence/plane_loadtest_20261209_wave40.log) | ผลทดสอบโหลด `wave 40 rps` (`3,303` คำขอ) บน Plane (`2026-12-09`) |
+| [evidence/plane_loadtest_20261209_ramp40.log](evidence/plane_loadtest_20261209_ramp40.log) | ผลทดสอบโหลด `ramp 8->80 rps` (`2,634` คำขอ) บน Plane (`2026-12-09`) |
+| [evidence/plane_loadtest_20261209_metrics.json](evidence/plane_loadtest_20261209_metrics.json) | ค่า PromQL ก่อน-ระหว่าง-หลังทดสอบโหลดทั้ง 3 รูปแบบ (`2026-12-09`) |
+| [evidence/baseline_7d_20261203_20261209.json](evidence/baseline_7d_20261203_20261209.json) | สรุปค่าพื้นฐาน 7 วันล่าสุด (`2026-12-03` ถึง `2026-12-09`, `1,930` จุด) |
+| [evidence/baseline_14d_summary.json](evidence/baseline_14d_summary.json) | สรุปค่าพื้นฐานรายวันตลอด 11 วันแรก (`3,349` จุด) จาก Prometheus |
 | [evidence/daily-collect.log](evidence/daily-collect.log) | บันทึกผลตรวจประจำวันจาก `int531-check-collecting.timer` |
 | [evidence/screenshots/plane_7d_baseline.png](evidence/screenshots/plane_7d_baseline.png) | กราฟค่าพื้นฐาน 11 วันของ Plane (ฝังในใบงาน `.docx` แล้ว) |
 | [scripts/docx_helpers.py](scripts/docx_helpers.py) | ฟังก์ชันกลางสำหรับกรอกและตรวจฟอนต์ `.docx` |
